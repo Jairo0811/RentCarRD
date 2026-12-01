@@ -62,7 +62,6 @@
   margin-top: 0.8rem;
   color: #6b7280;
   font-weight: 600;
-  text-transform: capitalize;
 }
 
 .hero-circle {
@@ -103,12 +102,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   margin-bottom: 1rem;
 }
 
 .stat-header span {
   font-weight: 800;
   color: #6b7280;
+  white-space: nowrap;
+  font-size: clamp(0.8rem, 1vw, 1rem);
 }
 
 .stat-icon {
@@ -119,6 +121,7 @@
   align-items: center;
   justify-content: center;
   font-size: 1.4rem;
+  flex-shrink: 0;
 }
 
 .primary .stat-icon {
@@ -411,6 +414,14 @@
 }
 
 @media (max-width: 576px) {
+  /* El contenido de la tabla permanece íntegro y puede desplazarse dentro de su panel. */
+  .dashboard-table {
+    min-width: 600px;
+  }
+
+  .panel-card {
+    padding: 1rem;
+  }
   .dashboard-wrapper {
     padding: 1rem;
   }
