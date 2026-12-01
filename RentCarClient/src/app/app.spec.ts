@@ -33,9 +33,12 @@ describe('App (navegación y cierre de sesión)', () => {
     return { fixture, html: fixture.nativeElement as HTMLElement };
   }
 
-  it('sin sesión no muestra la navegación', () => {
+  it('sin sesión no muestra la navegación ni limita el ancho del login al contenedor', () => {
     const { html } = renderizar();
     expect(html.querySelector('nav')).toBeNull();
+    const principal = html.querySelector('main')!;
+    expect(principal.classList.contains('container')).toBe(false);
+    expect(principal.classList.contains('w-100')).toBe(true);
   });
 
   it('muestra la marca y los módulos administrativos solo al Admin', () => {

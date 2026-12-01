@@ -140,6 +140,8 @@ export class DashboardComponent implements OnInit {
   }
 
   fechaActual(): string {
-    return new Date().toLocaleDateString('es-DO', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    const fecha = new Date().toLocaleDateString('es-DO', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    // Solo la primera letra va en mayúscula: los meses y las preposiciones se mantienen en minúscula.
+    return fecha.charAt(0).toLocaleUpperCase('es-DO') + fecha.slice(1);
   }
 }

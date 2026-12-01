@@ -87,7 +87,12 @@
   </nav>
 }
 
-<main id="contenido-principal" class="container mb-5" style="min-height: 70vh" tabindex="-1">
+<main id="contenido-principal"
+  [class.container]="mostrarNavegacion()"
+  [class.mb-5]="mostrarNavegacion()"
+  [class.w-100]="!mostrarNavegacion()"
+  [style.min-height]="mostrarNavegacion() ? '70vh' : '100vh'"
+  tabindex="-1">
   <router-outlet></router-outlet>
 </main>
 

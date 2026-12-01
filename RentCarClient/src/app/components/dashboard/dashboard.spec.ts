@@ -72,6 +72,14 @@ describe('DashboardComponent', () => {
     expect(texto).toContain('No disponibles');
   });
 
+  it('presenta la fecha en español sin capitalizar cada palabra', () => {
+    responder([], []); // Drenar las peticiones HTTP iniciales antes de verificar la fecha.
+    const fecha = fixture.componentInstance.fechaActual();
+    expect(fecha[0]).toBe(fecha[0].toLocaleUpperCase('es-DO'));
+    expect(fecha).toMatch(/\bde\b/);
+    // La vista no debe aplicar text-transform: capitalize al texto de la fecha.
+  });
+
   it('con base vacía muestra estados vacíos sin errores', () => {
     responder([], []);
     const texto = (fixture.nativeElement as HTMLElement).textContent!;
